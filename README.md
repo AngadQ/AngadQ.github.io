@@ -44,7 +44,7 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 
 ---
 
-## Angad Kochhar — academic portfolio
+# Angad Kochhar — academic portfolio
 
 A small Astro website inspired by the structure of al-folio. The site is static, works with GitHub Pages, and keeps its editable content in [`src/data/portfolio.ts`](src/data/portfolio.ts).
 
@@ -166,3 +166,22 @@ Replace these files when the documents change, keeping the same names. Their dow
 ## Light and dark themes
 
 The theme button follows the visitor's system preference initially and saves their manual choice in browser storage.
+
+## Technical skills and homepage section order
+
+Technical skills are stored in the `skills` array in `src/data/portfolio.ts`. They are rendered on the homepage by the Technical Skills `<section>` in `src/pages/index.astro`; they are no longer rendered on the Experience page.
+
+Homepage sections appear in the same order as their `<section>` blocks in `src/pages/index.astro`. To reposition Technical Skills, move its entire block (from `<section class="home-section" aria-labelledby="skills-title">` through its closing `</section>`) without changing the block's contents. For example, keeping that block after the News section and before the `researchVisible` block places it between News and Selected Research.
+
+## Control featured research and projects
+
+An item appears in a selected-work section on the homepage only when both `visible` and `featured` are `true` in `src/data/portfolio.ts`.
+
+The maximum number shown is controlled near the top of `src/pages/index.astro`:
+
+```ts
+const featuredResearch = research.filter((item) => item.visible && item.featured).slice(0, 2);
+const featuredProjects = projects.filter((item) => item.visible && item.featured).slice(0, 2);
+```
+
+Change `2` to the desired maximum for each section. For example, use `.slice(0, 4)` to show up to four featured entries. To show every entry marked as featured, remove the `.slice(...)` call. The entries retain the order in which they appear in the `research` and `projects` arrays.

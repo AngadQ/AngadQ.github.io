@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WorkCard from '../components/WorkCard.astro';
-import { news, profile, projects, research, sections } from '../data/portfolio';
+import { news, profile, projects, research, sections, skills } from '../data/portfolio';
 
 const researchVisible = sections.some((section) => section.slug === 'research' && section.visible);
 const projectsVisible = sections.some((section) => section.slug === 'projects' && section.visible);
@@ -34,7 +34,7 @@ const featuredProjects = projects.filter((item) => item.visible && item.featured
       />
     </section>
 
-    <!-- <section class="home-section" aria-labelledby="news-title">
+    <section class="home-section" aria-labelledby="news-title">
       <div class="home-section-heading">
         <h2 id="news-title">News</h2>
       </div>
@@ -46,7 +46,21 @@ const featuredProjects = projects.filter((item) => item.visible && item.featured
           </div>
         ))}
       </div>
-    </section> -->
+    </section>
+
+    <section class="home-section" aria-labelledby="skills-title">
+      <div class="home-section-heading">
+        <h2 id="skills-title">Technical skills</h2>
+      </div>
+      <dl class="skills-list">
+        {skills.map((skill) => (
+          <div>
+            <dt>{skill.category}</dt>
+            <dd>{skill.items}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
 
     {researchVisible && featuredResearch.length > 0 && (
       <section class="home-section" aria-labelledby="research-title">
