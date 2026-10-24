@@ -96,6 +96,11 @@ export type WorkLink = {
   href: string;
 };
 
+export type WorkDetailSection = {
+  heading: string;
+  paragraphs: string[];
+};
+
 export type ResearchItem = {
   slug: string;
   visible: boolean;
@@ -105,12 +110,13 @@ export type ResearchItem = {
   organization: string;
   dates: string;
   summary: string;
+  tools?: string[];
   thumbnail?: MediaImage;
   images?: MediaImage[];
   links?: WorkLink[];
   videoFile?: string;
   videoEmbedUrl?: string;
-  details?: string[];
+  details?: Array<string | WorkDetailSection>;
   highlights?: string[];
 };
 
@@ -124,15 +130,25 @@ export const research: ResearchItem[] = [
     organization: 'SCALE Robotics Lab, Purdue University · Advisor: Prof. Rohan R. Paleja',
     dates: 'May 2026 – present',
     summary:
-      'An ongoing study of emergent behavior in physics-based MuJoCo environments using simple rewards and reinforcement learning policies.',
+      'Investigating whether the emergence of complex strategies in multi-agent reinforcement learning can be predicted from agents\' interactions and learning dynamics. Building on prior research in emergent tool use, this project uses physics-based MuJoCo environments to study how agents develop behaviors through self-play, simple reward structures, and interactions with objects and other agents.',
     details: [
       'I am developing a configurable MuJoCo environment containing agents, physical objects, and interactive tools. The goal is to study how increasingly complex environments influence learned strategies and emergent interactions.',
       'The project is building toward experiments with Proximal Policy Optimization and systematic evaluation of the behaviors that agents discover.',
+      {
+        heading: 'Research Overview',
+        paragraphs: [
+          'Multi-agent reinforcement learning provides an interesting setting for studying how complex behaviors can emerge from interactions between relatively simple learning agents.',
+          'Previous research on emergent tool use demonstrated that agents trained with simple objectives in physics-rich environments can develop increasingly sophisticated strategies through competition and interaction with their surroundings.',
+          'My research builds on this idea, with a particular focus on understanding and predicting the emergence of strategies during learning.',
+          'Rather than studying only the behaviors that agents eventually discover, I am interested in whether changes in their interactions, actions, and learning dynamics can provide early indications of which strategies may emerge next.',
+        ],
+      },
     ],
     highlights: [
       'Physics-based multi-agent environment design in MuJoCo',
       'Simple reward structures and PPO policies',
       'Analysis of emergent strategies and object interaction',
+      'Ongoing research on predicting emergent behaviors from agent interactions and learning dynamics',
     ],
   },
   {
@@ -141,18 +157,92 @@ export const research: ResearchItem[] = [
     featured: true,
     detailPage: true,
     title: 'Autonomous Connect-4 with Boston Dynamics Spot',
-    organization: 'SCALE Robotics Lab, Purdue University · Project lead: Daniel Chen',
+    organization: 'SCALE Robotics Lab, Purdue University · Faculty Advisor: Prof. Rohan R. Paleja',
     dates: 'May – Jul 2026',
     summary:
-      'A human–robot Connect-4 demonstration integrating perception, localization, game strategy, manipulation, and automatic failure recovery.',
+      'Developed an autonomous Connect-4 system using Boston Dynamics Spot, enabling the robot to play against a human opponent through computer vision, game-state estimation, and robotic manipulation. My work focused on integrating perception and decision-making with physical actions, improving manipulation reliability, and developing mechanisms to detect and recover from unsuccessful moves.',
+    tools: ['Python', 'Boston Dynamics Spot', 'YOLO', 'AprilTags', 'Computer Vision', 'Robotic Manipulation', 'Minimax Algorithm'],
+    thumbnail:
+      {
+        src: '/media/spot-connect-four/spot_thumbnail.jpg',
+        alt: 'Boston Dynamics Spot playing Connect-4.',
+      },
+    images:[
+      {
+        src: '/media/spot-connect-four/spot_thumbnail.jpg',
+        alt: 'Boston Dynamics Spot playing Connect-4.',
+      },
+      {
+        src: '/media/spot-connect-four/spot_public.jpg',
+        alt: 'Public shot taken during demonstration at Shively Club, Purdue University.',
+      },
+    ],
+    links: [
+      {
+        label: 'Project video',
+        href: 'https://www.youtube.com/watch?v=Wa7UEHQcdps',
+      },
+    ],
+    videoEmbedUrl: 'https://www.youtube.com/embed/Wa7UEHQcdps',
     details: [
-      'I integrated YOLO board perception, AprilTag localization, and a minimax game strategy, then translated the selected move into a manipulation target for Spot.',
-      'I designed checks for chip pickup, placement, and turn detection. When a manipulation attempt failed, the system could detect the problem and retry instead of continuing with an incorrect board state.',
+      {
+        heading: 'Overview',
+        paragraphs: [
+          'This project focused on developing an autonomous Connect-4 system using Boston Dynamics Spot, a quadrupedal robot equipped with a robotic arm. The objective was to enable Spot to interact with a human opponent, recognize the state of a physical Connect-4 board, decide its next move, and manipulate game pieces to play autonomously.',
+          'The system was developed at Purdue University\'s SCALE Robotics Lab as an interactive robotics demonstration. It combined computer vision, localization, game-playing algorithms, robotic manipulation, and automatic error recovery.',
+        ],
+      },
+      {
+        heading: 'My role and contributions',
+        paragraphs: [
+          'I joined a three-person team working on the project and subsequently took responsibility for much of the system\'s integration, testing, debugging, and improvement.',
+          'My main contributions included integrating computer vision into the game-playing pipeline, calibrating the robot\'s interaction with the board, implementing mechanisms to detect unsuccessful manipulation attempts, and improving the reliability of the overall system.',
+          'I also contributed to collecting and labeling image data for the YOLO perception model and integrated the trained model into the software pipeline.',
+        ],
+      },
+      {
+        heading: 'Perception and game-state estimation',
+        paragraphs: [
+          'Spot used its arm-mounted camera and a YOLO-based perception system to identify colored chips and empty positions on the Connect-4 board.',
+          'The detected board state was converted into a matrix representation and passed to a minimax-based game-playing algorithm. The algorithm selected the next move, which was then translated into a physical column on the board.',
+        ],
+      },
+      {
+        heading: 'Localization and manipulation',
+        paragraphs: [
+          'AprilTags positioned below the Connect-4 board provided reference points for positioning Spot relative to its environment.',
+          'Using these references, I calibrated locations for the chip pickup area and individual board columns. This allowed the robot to translate decisions from the game-playing algorithm into physical manipulation targets.',
+        ],
+      },
+      {
+        heading: 'Failure detection and recovery',
+        paragraphs: [
+          'One of the most challenging aspects of the project was making the robot reliable during repeated interactions. A manipulation attempt could fail at multiple stages: the robot might not detect a chip, might fail to grasp it, or might release it outside the intended column.',
+          'For chip detection, I used color-based pixel thresholds to improve the reliability of locating game pieces. For grasp verification, I monitored the gripper\'s motor position to identify unsuccessful pickup attempts and trigger a retry.',
+          'I also integrated an Intel RealSense D405 depth camera into the placement process to improve alignment before releasing a chip.',
+          'Finally, I developed a board-state verification mechanism to confirm whether Spot\'s move was successful and detect when the human opponent had completed their turn.',
+        ],
+      },
+      {
+        heading: 'Results',
+        paragraphs: [
+          'The improvements substantially increased the reliability of the demonstration. The resulting system was presented during Purdue\'s LEGO Robotics Day, where visitors could interact with Spot and play Connect-4 against the robot.',
+        ],
+      },
+      {
+        heading: 'What I learned',
+        paragraphs: [
+          'This project demonstrated the challenges of integrating individually functioning software and hardware components into a reliable robotic system.',
+          'Although the perception model, game algorithm, and manipulation routines could operate independently, reliable autonomous gameplay required careful coordination between them.',
+          'The experience strengthened my interest in embodied intelligence, particularly how intelligent decision-making systems interact with physical environments where actions are uncertain and failures must be detected and handled.',
+        ],
+      },
     ],
     highlights: [
       'More than 90% chip detection success across 100+ tests',
       'More than 85% successful chip placement across 100+ tests',
       'Visual confirmation of both human and robot moves',
+      'Smooth transitions between human and Spot turns, with automatic detection of turn completion for both players',
     ],
   },
   {
@@ -183,7 +273,7 @@ export type ProjectItem = {
   links?: WorkLink[];
   videoFile?: string;
   videoEmbedUrl?: string;
-  details?: string[];
+  details?: Array<string | WorkDetailSection>;
   highlights?: string[];
 };
 
@@ -192,7 +282,7 @@ export const projects: ProjectItem[] = [
     slug: 'opinion-dynamics',
     visible: true,
     featured: true,
-    detailPage: false,
+    detailPage: true,
     title: 'Impact of Stubborn Truth Agents on Convergence in Opinion Dynamics under Random Edge Failures',
     dates: 'Spring 2026',
     context: 'AAE 59000 · Multi-Agent Autonomy & Control',

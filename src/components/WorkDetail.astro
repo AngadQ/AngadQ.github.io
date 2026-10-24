@@ -1,6 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
+type DetailSection = {
+  heading: string;
+  paragraphs: string[];
+};
+
 type Props = {
   item: {
     title: string;
@@ -13,7 +18,7 @@ type Props = {
     links?: { label: string; href: string }[];
     videoFile?: string;
     videoEmbedUrl?: string;
-    details?: string[];
+    details?: Array<string | DetailSection>;
     highlights?: string[];
   };
   kind: 'research' | 'projects';
@@ -55,7 +60,16 @@ const context = item.organization ?? item.context;
       <article class="detail-body">
         <h2>About this work</h2>
         {item.details && item.details.length > 0 ? (
-          item.details.map((paragraph) => <p>{paragraph}</p>)
+          item.details.map((detail) =>
+            typeof detail === 'string' ? (
+              <p>{detail}</p>
+            ) : (
+              <section class="detail-section">
+                <h3>{detail.heading}</h3>
+                {detail.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+              </section>
+            ),
+          )
         ) : (
           <p>{item.summary}</p>
         )}
