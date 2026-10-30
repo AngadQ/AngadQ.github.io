@@ -185,3 +185,30 @@ const featuredProjects = projects.filter((item) => item.visible && item.featured
 ```
 
 Change `2` to the desired maximum for each section. For example, use `.slice(0, 4)` to show up to four featured entries. To show every entry marked as featured, remove the `.slice(...)` call. The entries retain the order in which they appear in the `research` and `projects` arrays.
+
+## Adjusting size of thumbnail images
+
+Change the thumbnail sizing in `src/styles/global.css` (src/styles/global.css:84):
+
+```css
+.work-card {
+  grid-template-columns: 230px 1fr; /* listing-page thumbnail width */
+}
+
+.work-card-compact {
+  grid-template-columns: 180px 1fr; /* homepage thumbnail width */
+}
+```
+
+```css
+.work-media img,
+.media-placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 10; /* thumbnail shape */
+  object-fit: cover;
+}
+```
+
+- Adjust 230px for thumbnails on the Research and Projects listing pages.
+- Adjust 180px for homepage thumbnails.
+- Change aspect-ratio to alter their proportions, such as 16 / 9, 4 / 3, or 1 / 1.

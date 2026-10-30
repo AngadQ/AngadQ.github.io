@@ -5,14 +5,14 @@ import { news, profile, projects, research, sections, skills } from '../data/por
 
 const researchVisible = sections.some((section) => section.slug === 'research' && section.visible);
 const projectsVisible = sections.some((section) => section.slug === 'projects' && section.visible);
-const featuredResearch = research.filter((item) => item.visible && item.featured).slice(0, 2);
-const featuredProjects = projects.filter((item) => item.visible && item.featured).slice(0, 2);
+const featuredResearch = research.filter((item) => item.visible && item.featured).slice(0, 3);
+const featuredProjects = projects.filter((item) => item.visible && item.featured).slice(0, 6);
 ---
 
 <BaseLayout title={`${profile.name} · Academic Portfolio`} description={profile.about.join(' ')}>
   <main id="main-content" class="container home-page">
     <section class="about" aria-labelledby="about-title">
-      <div class="about-copy">
+      <div class="about-copy">  
         <h1 id="about-title">{profile.name}</h1>
         <p class="profile-role">{profile.role}</p>
         {profile.about.map((paragraph) => <p>{paragraph}</p>)}
@@ -34,7 +34,7 @@ const featuredProjects = projects.filter((item) => item.visible && item.featured
       />
     </section>
 
-    <section class="home-section" aria-labelledby="news-title">
+    <!-- <section class="home-section" aria-labelledby="news-title">
       <div class="home-section-heading">
         <h2 id="news-title">News</h2>
       </div>
@@ -46,21 +46,7 @@ const featuredProjects = projects.filter((item) => item.visible && item.featured
           </div>
         ))}
       </div>
-    </section>
-
-    <section class="home-section" aria-labelledby="skills-title">
-      <div class="home-section-heading">
-        <h2 id="skills-title">Technical skills</h2>
-      </div>
-      <dl class="skills-list">
-        {skills.map((skill) => (
-          <div>
-            <dt>{skill.category}</dt>
-            <dd>{skill.items}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
+    </section> -->
 
     {researchVisible && featuredResearch.length > 0 && (
       <section class="home-section" aria-labelledby="research-title">
@@ -85,6 +71,20 @@ const featuredProjects = projects.filter((item) => item.visible && item.featured
         </div>
       </section>
     )}
+
+    <!-- <section class="home-section" aria-labelledby="skills-title">
+      <div class="home-section-heading">
+        <h2 id="skills-title">Technical skills</h2>
+      </div>
+      <dl class="skills-list">
+        {skills.map((skill) => (
+          <div>
+            <dt>{skill.category}</dt>
+            <dd>{skill.items}</dd>
+          </div>
+        ))}
+      </dl>
+    </section> -->
 
     <section class="home-section documents-section" aria-labelledby="documents-title">
       <div class="home-section-heading">

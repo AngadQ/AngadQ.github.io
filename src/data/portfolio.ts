@@ -49,7 +49,7 @@ export const news = [
 export const skills = [
   { category: 'Programming', items: 'Python, C/C++, MATLAB, Lua' },
   { category: 'Robotics & Simulation', items: 'MuJoCo, ROS 2, CoppeliaSim, Boston Dynamics Spot, UR5e' },
-  { category: 'Machine Learning', items: 'PyTorch, YOLO, Random Forest, reinforcement learning' },
+  { category: 'Machine Learning', items: 'PyTorch, YOLO, Random Forest, Reinforcement Learning' },
   { category: 'Embedded Systems', items: 'ESP32, Raspberry Pi, UWB, IMU, Arduino' },
 ];
 
@@ -252,9 +252,13 @@ export const research: ResearchItem[] = [
     detailPage: false,
     title: 'Spacecraft Autonomy and Multi-Agent Coordination',
     organization: 'Purdue University · Supervisor: Prof. Kenshiro Oguri',
-    dates: 'Aug – Nov 2025',
+    dates: 'Aug - Nov 2025',
     summary:
-      'A MATLAB simulation of spacecraft formation flying using Clohessy–Wiltshire relative-motion equations, J2 perturbations, and exploratory PID control.',
+      'Developed a MATLAB simulation framework to study spacecraft formation flying in low Earth orbit using the Clohessy-Wiltshire relative-motion equations. Investigated the effects of J2 gravitational perturbations on multi-spacecraft formations and explored PID-based control for maintaining formation stability.',
+    thumbnail: {
+    src: '/media/spacecraft/space_thumbnail.jpg',
+    alt: 'Spacecraft Autonomy and Multi-Agent Coordination',
+    },
   },
 ];
 
@@ -287,32 +291,79 @@ export const projects: ProjectItem[] = [
     dates: 'Spring 2026',
     context: 'AAE 59000 · Multi-Agent Autonomy & Control',
     summary:
-      'Investigated truth propagation in distributed multi-agent networks using opinion-dynamics models with stubborn truth agents, random communication failures, and varying network connectivity.',
-    tools: ['Python', 'MATLAB', 'Multi-agent systems'],
+      'Investigated how stubborn truth agents influence consensus in distributed multi-agent networks under unreliable communication. Using DeGroot-style opinion dynamics and simulations developed in Python, I examined how the number of stubborn agents, random communication failures, and network connectivity affect convergence behavior.',
+    tools: ['Python', 'Multi-Agent Systems', 'Opinion Dynamics', 'Google Colab.'],
+    thumbnail: {
+      src: '/media/opinion-dynamics/multi-thumbnail.jpg',
+      alt: 'Impact of Stubborn Truth Agents on Convergence in Opinion Dynamics under Random Edge Failures',
+    },
+    images: [
+      {
+        src: '/media/opinion-dynamics/Visualization_of_Dynamics.png',
+        alt: 'After Mathematical Model',
+      },
+      {
+        src: '/media/opinion-dynamics/Experiment_4.png',
+        alt: 'Results: Number of Stubborn Agents',
+      },
+            {
+        src: '/media/opinion-dynamics/Experiment_5.png',
+        alt: '	Results: Communication Failures',
+      },
+            {
+        src: '/media/opinion-dynamics/Experiment_6.png',
+        alt: 'Results: Network Connectivity',
+      },
+    ],
+    links: [
+      {
+        label: 'GitHub Repository',
+        href: 'https://github.com/AngadQ/multi-agent-opinion-dynamics',
+      },
+    ],
+    details: [
+      'This project investigates how stubborn truth agents influence consensus in distributed multi-agent networks under unreliable communication. Unlike ordinary agents, whose opinions evolve through interactions with their neighbors, stubborn agents maintain a fixed opinion representing a prescribed truth value. The objective was to understand how these agents affect convergence behavior and how information propagates through networks with imperfect communication.',
+
+      'I implemented a DeGroot-style opinion-dynamics model in Python using NumPy and NetworkX, with simulations developed in Google Colab. Agents were connected through Erdős–Rényi random graphs, and ordinary agents updated their opinions by averaging those of their available neighbors. To investigate communication uncertainty, I introduced random edge failures, allowing communication links to become temporarily unavailable during simulation.',
+
+      'I conducted numerical experiments by varying the number of agents, the proportion of stubborn truth agents, communication-failure probability, and network connectivity. I manually collected convergence measurements from individual simulation runs and analyzed the results using Python and Matplotlib. The experiments examined how these parameters influenced the time required for the network to reach numerical convergence.',
+
+      'The results showed that introducing stubborn truth agents guided the investigated networks toward the prescribed truth value, while increasing their number generally accelerated convergence. Higher communication-failure probabilities tended to delay convergence, whereas greater network connectivity generally improved convergence speed. These observations highlighted how collective behavior in distributed systems can be influenced by relatively simple local interaction rules, persistent information sources, and network structure.',
+    ],  
   },
   {
     slug: 'indoor-positioning',
     visible: true,
-    featured: false,
+    featured: true,
     detailPage: false,
     title: 'Low-Cost Indoor Positioning Using Combined Inertial Navigation and Wireless Positioning',
     dates: 'Spring 2026',
     context: 'ECE 56800 · Embedded Systems',
     summary:
-      'Developed the UWB subsystem for a positioning prototype combining wireless ranging with inertial sensing.',
+      'Developed the Ultra-Wideband (UWB) subsystem for a low-cost indoor positioning system combining wireless ranging with inertial navigation. Investigated multipath interference and wall reflections through experimental testing, including anechoic chamber measurements, and improved ranging stability through filtering and sensor-placement optimization. The team developed a prototype with a bill of materials under $100.',
     tools: ['C++', 'UWB', 'IMU', 'Embedded systems'],
+    thumbnail: {
+      src: '/media/indoor/indoor_thumbnail.jpg',
+      alt: 'Low-Cost Indoor Positioning Prototype',
+      caption: 'Low-Cost Indoor Positioning Prototype',
+    },
   },
   {
     slug: 'ded-acoustic-monitoring',
     visible: true,
-    featured: false,
+    featured: true,
     detailPage: false,
     title: 'DED Machine Monitoring Using Acoustic Machine Learning',
     dates: 'Spring 2026',
     context: 'ME 59700 · Industrial IoT for Smart Manufacturing',
     summary:
-      'Led a team investigating abnormal acoustic signals from a directed energy deposition machine using isolated tests and machine learning.',
+      'Led a three-member team investigating abnormal acoustic signatures from a FormAlloy L2 directed-energy-deposition (DED) machine. Developed a Random Forest model to identify machine-component operating states from acoustic sensor data. Through isolated component testing, we traced a significant acoustic anomaly to the machine\'s moving stage, supporting further mechanical inspection.',
     tools: ['Python', 'Random Forest', 'Acoustic sensing'],
+    thumbnail: {
+      src: '/media/ded/ded_thumbnail.jpg',
+      alt: 'DED Acoustic Monitoring Thumbnail',
+      caption: 'DED Machine Monitoring Using Acoustic Machine Learning',
+    },
   },
   {
     slug: 'modified-nafnet',
@@ -323,15 +374,37 @@ export const projects: ProjectItem[] = [
     dates: 'Spring 2025',
     context: 'ECE 57000 · Artificial Intelligence',
     summary:
-      'Reimplemented and simplified NAFNet for limited compute, reaching 33.66 dB PSNR and 0.9400 SSIM on the SIDD dataset.',
+      'ModifiedNAFNet is a lightweight image-denoising model developed as an individual graduate project for ECE 57000: Artificial Intelligence at Purdue University. Inspired by the original NAFNet architecture, I explored reducing model complexity to make training more accessible with limited computing resources. The project involved implementing and training the modified network, evaluating its performance on the SIDD dataset, and investigating the trade-offs between model efficiency and image-restoration quality.',
     tools: ['Python', 'PyTorch', 'Computer vision'],
+    thumbnail:
+    {
+      src: '/media/modified-nafnet/modif_thumbnail.jpg',
+      alt: 'modified nafnet Thumbnail',
+      caption: 'Modified NAFNet model architecture',
+    },
+    links: [
+      {
+        label: 'GitHub Repository',
+        href: 'https://github.com/AngadQ/ECE57000-NAFNet-Denoising-Project',
+      },
+    ],
     details: [
-      'I studied the original NAFNet paper and implementation, then reduced the model width, stages, and block complexity so that the architecture could train in a limited Google Colab environment.',
-      'The project included an ICML-style paper, peer review exercise, and class presentation. It taught me how to read research papers in layers and translate an architecture from a paper into a working experiment.',
+      'For my individual graduate course project in ECE 57000: Artificial Intelligence at Purdue University (Spring 2025, Prof. Murat Kocaoglu), I explored a lightweight modification of NAFNet, a deep-learning architecture for image restoration introduced by Chen et al. in Simple Baselines for Image Restoration (2022). The goal was to reduce NAFNet\'s computational complexity so that image denoising experiments could run on accessible resources like Google Colab.',
+      
+      'After studying the original paper and implementation, I built a simplified version in PyTorch with reduced network width, fewer stages, and fewer processing blocks. I trained it on the Smartphone Image Denoising Dataset (SIDD) and developed an inference pipeline to evaluate checkpoints against reference images. During the original course experiments, the model reached a reported 33.66 dB PSNR and 0.9400 SSIM on SIDD validation after about two hours of training on a Colab T4 GPU. Later testing, however, revealed inconsistent visual improvements and occasional color distortion. This showed both the trade-off between efficiency and restoration quality and the importance of judging models beyond numerical metrics.',
+      
+      'As my first AI project, it taught me how to implement networks from research papers, train and evaluate deep-learning models, and validate inference pipelines. Future work includes tracing the source of the color distortion, improving preprocessing consistency, and comparing against simpler denoising baselines.',
+      {
+        heading: 'References',
+        paragraphs: [
+          'Chen et al., Simple Baselines for Image Restoration (2022).',
+          'Paper: https://arxiv.org/abs/2204.04676',
+        ],
+      },
     ],
     highlights: [
       '33.66 dB PSNR and 0.9400 SSIM on SIDD',
-      'Approximately two hours of training',
+      'Approximately two hours of training on Colab T4 GPU',
       'Designed for accessible experiments with limited compute',
     ],
   },
@@ -344,29 +417,53 @@ export const projects: ProjectItem[] = [
     dates: 'Spring 2025',
     context: 'ME 58800 · Mechatronics',
     summary:
-      'Designed a dual-flywheel launcher and IR sensing system for an autonomous two-robot logistics challenge.',
+      'Designed and developed a dual-flywheel projectile launcher and IR sensing system for an autonomous two-robot logistics challenge. The system integrated mechanical design, embedded control, and robot communication to identify targets and deliver packages, achieving approximately 85% delivery accuracy. Our team won the final competition with the highest score.',
     tools: ['ESP32', 'C', 'CAD', 'Mechatronics'],
+    thumbnail: {
+      src: '/media/gladiator/glad_thumbnail.jpg',
+      alt: 'Gladiator E-Cove Thumbnail',
+      caption: 'Dual-flywheel launcher and IR sensing system',
+    },
     details: [
-      'I designed the flywheel using projectile motion and energy calculations, built and refined the IR sensing circuit, and contributed to the finite state machine and ESP32 communication between the robots.',
+      'Gladiator E-Cove was a competitive mechatronics project in which teams designed autonomous robots to identify customers requesting packages and deliver them across a playing field. Our team developed a two-robot system consisting of a stationary turret equipped with a dual-flywheel launcher and a mobile robot responsible for identifying active customers using IR sensing.',
+      
+      'The robots communicated through ESP32 controllers, enabling the turret to deliver packages to selected targets. Our approach combined mechanical design, electronic sensing, and embedded control to complete the logistics challenge.',
       'To overcome motor stall at low speed, the software first started each motor above its minimum start speed and then reduced it to the calibrated speed for the selected target.',
+      
+      {
+        heading: 'My Contributions',
+        paragraphs: [
+          'Flywheel Design: Designed and fabricated the dual-flywheel launcher using projectile-motion and energy calculations. Calibrated motor speeds for different target distances.',
+          'IR Sensing: Built, tested, and refined an IR sensing circuit to identify customers accepting deliveries.',
+          'Embedded Control: Contributed to finite-state-machine logic and ESP32 communication between the mobile robot and stationary turret.',
+          'Troubleshooting: Developed a motor-startup strategy to overcome low-speed stall behavior, improving the launcher\'s reliability.',
+        ],
+      }
     ],
     highlights: [
       'About 85% delivery accuracy across more than 100 shots',
       'IR sensing range exceeded the minimum course requirement',
       'Highest score in the final competition',
+      'Won the Gladiator E-Cove competition',
     ],
   },
   {
     slug: 'restaurant-simulation',
     visible: true,
-    featured: false,
+    featured: true,
     detailPage: false,
-    title: 'Restaurant of the Future Simulation',
+    title: 'Robotic Kitchen Robot Application',
     dates: 'Spring 2025',
     context: 'IE 574 · Industrial Robotics & Flexible Assembly',
     summary:
-      'Designed a detailed automated restaurant in CoppeliaSim with UR5e robot arms and a mobile robot.',
-    tools: ['CoppeliaSim', 'Lua', 'UR5e', 'Node-RED'],
+      'Designed and developed a simulated autonomous restaurant in CoppeliaSim, integrating multiple UR5e robotic arms and an autonomous mobile robot for food preparation, transportation, and serving. My contributions focused on designing the restaurant environment, coordinating robot operations, and resolving simulation challenges involving object physics and robot navigation through constrained spaces.',
+    tools: ['CoppeliaSim', 'Lua', 'UR5e'],
+    thumbnail: {
+      src: '/media/restaurant/restaurant_thumbnail.jpg',
+      alt: 'Robotic Kitchen Robot Application Thumbnail',
+      caption: 'Automated restaurant with UR5e robot arms and a mobile robot',
+    },
+    videoFile: '/media/restaurant/video_light.mp4'
   },
 ];
 

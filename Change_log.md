@@ -9,3 +9,11 @@
 - Updated `emergent-tool-use`
 - Updated `spot-connect-four`
 - Added `tools?=[]` to `export type ResearchItem`
+
+### Oct 29, 26
+- *Updated all the remaining research & projects
+- Muted `skills`
+- Muted `News`
+- updated sizes of `thumbnail`
+- update info in `README.md`
+- project stable for now; Stable 2

@@ -83,7 +83,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 .work-list { display: grid; }
 .work-card { display: grid; grid-template-columns: 230px 1fr; gap: 1.6rem; padding-block: 1.6rem; border-top: 1px solid var(--border); }
 .work-card:first-child { padding-top: 0; border-top: 0; }
-.work-card-compact { grid-template-columns: 180px 1fr; }
+.work-card-compact { grid-template-columns: 280px 1fr; }
 .work-media img, .media-placeholder { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 3px; }
 .media-placeholder { position: relative; overflow: hidden; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--border); }
 .media-placeholder::before { content: ''; position: absolute; width: 70%; height: 2px; background: color-mix(in srgb, var(--accent) 40%, transparent); transform: rotate(-28deg); }
