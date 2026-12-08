@@ -17,3 +17,6 @@
 - updated sizes of `thumbnail`
 - update info in `README.md`
 - project stable for now; Stable 2
+
+## Dec 08 
+- Added `.GIF` thumbnail for emergent

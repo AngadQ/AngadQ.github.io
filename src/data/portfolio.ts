@@ -131,6 +131,12 @@ export const research: ResearchItem[] = [
     dates: 'May 2026 – present',
     summary:
       'Investigating whether the emergence of complex strategies in multi-agent reinforcement learning can be predicted from agents\' interactions and learning dynamics. Building on prior research in emergent tool use, this project uses physics-based MuJoCo environments to study how agents develop behaviors through self-play, simple reward structures, and interactions with objects and other agents.',
+    thumbnail: 
+    {
+      src: '/media/emergent/episode.gif',
+      alt: 'Embergent Tool Use',
+      caption: 'A visual representation of emergent tool use in a multi-agent environment.',
+    },
     details: [
       'I am developing a configurable MuJoCo environment containing agents, physical objects, and interactive tools. The goal is to study how increasingly complex environments influence learned strategies and emergent interactions.',
       'The project is building toward experiments with Proximal Policy Optimization and systematic evaluation of the behaviors that agents discover.',
